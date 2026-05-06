@@ -231,8 +231,15 @@ void TouchEvent_hook(int type, int num, int posX, int posY)
 		}
 	}
 
-	if(bRet) 
-		return TouchEvent(type, num, posX, posY);
+	if(bRet)
+	{
+		float currentScaleX = pGUI->ScaleX(1.0f);
+		float correctedX = posX / currentScaleX;
+		float currentScaleY = pGUI->ScaleY(1.0f);
+		float correctedY = posY / currentScaleY;
+		return TouchEvent(type, num, (int)correctedX, (int)correctedY);
+		//return TouchEvent(type, num, posX, posY);
+	}
 }
 
 /* ====================================================== */
